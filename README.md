@@ -19,6 +19,10 @@ The database is based on SQLite and contains 31 English idioms.
 - Docker
 - Docker Compose
 - GitHub Actions
+- OpenAPI
+- Swagger UI
+- GitHub Pages
+- GitHub Container Registry (GHCR)
 
 ## Project Structure
 
@@ -35,14 +39,43 @@ AIS-Lab6/
 │   └── phrases.db
 ├── tests/
 │   └── test_idioms.py
+├── docs/
+│   ├── index.html
+│   └── openapi.json
 ├── .github/
 │   └── workflows/
-│       └── tests.yml
+│       ├── tests.yml
+│       ├── deploy-docs.yml
+│       └── docker-publish.yml
 ├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
+
+## API Documentation
+
+The public API documentation is available through GitHub Pages:
+
+https://sevad05.github.io/AIS-Lab6/
+
+The documentation uses Swagger UI and an OpenAPI specification.
+
+After starting the application locally, the following endpoints are also available:
+
+- http://localhost:8000/docs — Swagger UI documentation
+- http://localhost:8000/ — API welcome message
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Welcome message |
+| GET | `/phrases/` | Get all idioms |
+| GET | `/phrases/{phrase_id}` | Get an idiom by ID |
+| GET | `/phrases/search?q=cat` | Search by English expression |
+| GET | `/phrases/search/ru?q=умереть` | Search by Russian meaning or equivalent |
 
 ## Running with Docker Compose
 
@@ -58,22 +91,19 @@ Stop the application:
 docker compose down
 ```
 
-## API Documentation
+## Docker Image
 
-After starting the application, open:
+The Docker image is publicly available through GitHub Container Registry.
 
-- http://localhost:8000/docs — Swagger documentation
-- http://localhost:8000/ — API welcome message
+Image:
 
-## API Endpoints
+`ghcr.io/sevad05/ais-lab6:latest`
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Welcome message |
-| GET | `/phrases/` | Get all idioms |
-| GET | `/phrases/{phrase_id}` | Get an idiom by ID |
-| GET | `/phrases/search?q=cat` | Search by English expression |
-| GET | `/phrases/search/ru?q=умереть` | Search by Russian meaning or equivalent |
+Download the image:
+
+```powershell
+docker pull ghcr.io/sevad05/ais-lab6:latest
+```
 
 ## Running Tests
 
@@ -89,13 +119,17 @@ Run tests:
 python -m pytest -v
 ```
 
-## Continuous Integration
+The test suite checks the API welcome endpoint, retrieval of all idioms, retrieval by ID, handling of nonexistent idioms, and English and Russian search functionality.
 
-GitHub Actions automatically runs the test suite when changes are pushed to the `main` branch or when a pull request is created.
+## Continuous Integration and Deployment
 
-Workflow file:
+GitHub Actions provides three automated workflows:
 
-`.github/workflows/tests.yml`
+- `tests.yml` — runs automated tests when changes are pushed to the main branch or when a pull request is created.
+- `deploy-docs.yml` — publishes API documentation to GitHub Pages when changes are pushed to the main branch.
+- `docker-publish.yml` — builds and publishes the Docker image to GitHub Container Registry when changes are pushed to the main branch.
+
+The Docker image is published using the GitHub Actions `GITHUB_TOKEN` with package write permissions.
 
 ## Database
 
