@@ -9,7 +9,11 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8090"],
+    allow_origins=[
+        "http://localhost:8090",
+        "http://localhost:5173",
+        "https://sevad05.github.io",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
